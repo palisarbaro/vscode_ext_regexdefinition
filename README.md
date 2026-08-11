@@ -1,71 +1,31 @@
-# regexdefinition README
+### Go To Definition via RegExp
 
-This is the README for your extension "regexdefinition". After writing up a brief description, we recommend including the following sections.
+An extension that allows you to add custom **Go to Definition** markers across your codebase using JavaScript Regular Expressions. 
 
-## Features
+### 🚀 Usage
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+Add a definition comment anywhere in your project to link matching text patterns: 
 
-For example if there is an image subfolder under your extension project workspace:
+```js
+// @regexdef-to abcd @regexdef-from efgh
+```
+* **Ctrl + Click** (or F12) on any text matching efgh in **any file**.
+* The editor will instantly navigate to the matching abcd pattern.
+* Note: Navigation target (-to) **must exist within the file containing the definition comment**.
 
-\!\[feature X\]\(images/feature-x.png\)
+### Using Capture Groups
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+You can use RegExp capture groups to create dynamic, exact matches between files. 
 
-## Requirements
+```js
+// @regexdef-to define\("(\w+)"\) @regexdef-from use\("(\w+)"\)
+```
+* Clicking use("cat") will successfully navigate to define("cat").
+* Clicking use("cat") will **not** match or navigate to define("dog").
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+### ⚙️ Configuration
 
-## Extension Settings
+Configure the extension behavior in your settings using the following properties: 
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+* **glob**: A glob pattern defining the files the extension will scan for definition comments.
+* **exclude**: A glob pattern defining the files or folders the extension will completely ignore.

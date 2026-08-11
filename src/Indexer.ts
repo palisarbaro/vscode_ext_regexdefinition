@@ -36,15 +36,15 @@ class DefStore {
     definitions: {
         from_re: string;
         file: vscode.Uri;
-        argss: Map<string, vscode.Position>;
+        argss: Map<string, vscode.Position[]>;
     }[] = [];
     constructor() {}
     *lookup(text: string, pos: number) {
         for (let { from_re, file, argss } of this.definitions) {
             for (let match of matchWithPosition(text, from_re, pos)) {
                 let args = match.slice(1);
-                let target_pos = argss.get(stringifyArgs(args));
-                if (target_pos) {
+                let target_positions = argss.get(stringifyArgs(args)) || [];
+                for (let target_pos of target_positions) {
                     yield { file, target_pos };
                 }
             }
@@ -61,7 +61,8 @@ class DefStore {
             def = { from_re, file, argss: new Map() };
             this.definitions.push(def);
         }
-        def.argss.set(args, pos);
+        def.argss.set(args, def.argss.get(args) || []);
+        def.argss.get(args)?.push(pos);
     }
     delete(file: vscode.Uri) {
         this.definitions = this.definitions.filter((def) =>

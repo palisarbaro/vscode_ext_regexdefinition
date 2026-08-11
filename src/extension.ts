@@ -20,16 +20,13 @@ class Extention {
 		const disposable2 = vscode.commands.registerCommand(
 			"regexdefinition.reindex",
 			() => {
-				indexer.index();
+				this.init();
 			},
 		);
 		indexer.index();
 		const configChangeListener = vscode.workspace.onDidChangeConfiguration(
-			(event: vscode.ConfigurationChangeEvent) => {
-				if (
-					event.affectsConfiguration("regexdef.glob") ||
-					event.affectsConfiguration("regexdef.exclude")
-				) {
+			(event) => {
+				if (config.checkChangeEvent(event)) {
 					this.init();
 				}
 			},
