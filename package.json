@@ -1,0 +1,64 @@
+{
+  "name": "regexdefinition",
+  "displayName": "regexdefinition",
+  "description": "add ctrl+click navigation by regexp ",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "regexdef",
+      "properties": {
+        "regexdef.glob": {
+          "type": "string",
+          "default": "**/*.{js,ts,jsx,tsx}",
+          "description": "Where to look for definitions"
+        },
+        "regexdef.exclude": {
+          "type": "string",
+          "default": "**/node_modules/**",
+          "description": "Where not to look for definitions"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "regexdefinition.reindex",
+        "title": "regexdefinition: Reindex"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.125.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "minimatch": "^10.2.6"
+  }
+}
